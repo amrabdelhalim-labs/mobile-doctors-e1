@@ -3,14 +3,23 @@ const db = require('./database');
 
 const User = db.define('Users', {
     name: {
-        type: DataTypes.STRING
+        type: DataTypes.STRING,
+        allowNull: false,
+        validate: {
+            len: [3, 255]
+        }
     },
     email: {
         type: DataTypes.STRING,
-        unique: true
+        allowNull: false,
+        unique: true,
+        validate: {
+            isEmail: true
+        }
     },
     password: {
-        type: DataTypes.STRING
+        type: DataTypes.STRING,
+        allowNull: false
     },
     isDoctor: {
         type: DataTypes.BOOLEAN,
@@ -25,7 +34,11 @@ const User = db.define('Users', {
 });
 
 User.associate = models => {
-    User.hasOne(models.Doctor, { foreignKey: 'userId', as: 'doctor' });
+    User.hasOne(models.Doctor, {
+        foreignKey: 'userId',
+        as: 'doctor',
+        onDelete: 'CASCADE'
+    });
 };
 
 module.exports = User;

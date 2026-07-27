@@ -2,6 +2,10 @@ import { useEffect } from 'react';
 
 const useScript = url => {
   useEffect(() => {
+    if (!url || typeof document === 'undefined') {
+      return undefined;
+    }
+
     const script = document.createElement('script');
 
     script.src = url;
@@ -10,7 +14,7 @@ const useScript = url => {
     document.body.appendChild(script);
 
     return () => {
-      document.body.removeChild(script);
+      script.remove();
     }
   }, [url]);
 };

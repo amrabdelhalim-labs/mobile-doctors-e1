@@ -10,13 +10,16 @@ import ProfileScreen from './screens/Profile';
 import useScript from './hooks/useScript';
 import UpdateProfileScreen from './screens/UpdateProfile';
 import { GOOGLE_API_KEY } from '@env';
+import { offlineMapMode } from './config/environment';
 
 const Stack = createNativeStackNavigator();
 
 export default function App() {
-  if (Platform.OS == "web") {
-    useScript(`https://maps.googleapis.com/maps/api/js?key=${GOOGLE_API_KEY}`)
-  };
+  useScript(
+    Platform.OS === 'web' && !offlineMapMode
+      ? `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_API_KEY}`
+      : null
+  );
 
   return (
     <NavigationContainer>

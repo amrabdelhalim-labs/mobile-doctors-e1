@@ -4,6 +4,7 @@ import { transformName } from '../config/helpers';
 import styles from '../styles/profileStyles';
 import { View, Platform } from 'react-native';
 import { Avatar, Button, Overlay, Text } from 'react-native-elements';
+import { offlineMapMode } from '../config/environment';
 
 
 function DoctorDetails({ selectedDoctor, closeModal }) {
@@ -47,12 +48,12 @@ function DoctorDetails({ selectedDoctor, closeModal }) {
                             </Text>
                         </View>
                     </View>
-                    {selectedDoctor.latitude &&
+                    {(selectedDoctor.latitude || offlineMapMode) &&
                         <View style={styles.mapContainer}>
                             <MapViewContainer
                                 location={{
-                                    latitude: selectedDoctor.latitude,
-                                    longitude: selectedDoctor.longitude
+                                    latitude: selectedDoctor.latitude || 30.0444,
+                                    longitude: selectedDoctor.longitude || 31.2357
                                 }}
                             />
                         </View>

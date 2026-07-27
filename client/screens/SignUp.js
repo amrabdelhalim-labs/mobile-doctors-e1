@@ -9,6 +9,7 @@ import * as Location from 'expo-location';
 import { useState, useEffect } from 'react';
 import Loader from '../components/Loader';
 import Alert from '../components/Alert';
+import { offlineMapMode } from '../config/environment';
 
 
 export default function SignUpScreen(Props) {
@@ -21,6 +22,10 @@ export default function SignUpScreen(Props) {
   const [alert, setAlert] = useState({ type: '', title: '', message: '' });
 
   useEffect(() => {
+    if (offlineMapMode) {
+      return undefined;
+    }
+
     (async () => {
 
       let { status } = await Location.requestForegroundPermissionsAsync();
