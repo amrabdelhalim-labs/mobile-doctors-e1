@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-bookworm
+        env:
+          POSTGRES_DB: mobile_doctors_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d mobile_doctors_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            client/package-lock.json
+            server/package-lock.json
+
+      - name: Install client dependencies
+        run: npm ci
+        working-directory: client
+
+      - name: Test offline map mode
+        run: npm test
+        working-directory: client
+
+      - name: Build Expo web client
+        run: npm run build:web
+        working-directory: client
+        env:
+          API_URL: /
+          DEMO_MODE: "true"
+          GOOGLE_API_KEY: ""
+
+      - name: Install server dependencies
+        run: npm ci
+        working-directory: server
+
+      - name: Test models and API
+        run: npm test
+        working-directory: server
+        env:
+          DB_NAME: mobile_doctors_test
+          DB_USER: postgres
+          DB_PASSWORD: postgres
+          DB_HOST: 127.0.0.1
+          DB_PORT: 5432
+          JWT_SECRET: test-only-jwt-secret
