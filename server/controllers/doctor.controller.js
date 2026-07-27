@@ -17,3 +17,21 @@ exports.index = async (req, res) => {
         res.status(500).json(e);
     };
 };
+
+exports.show = async (req, res) => {
+    try {
+        const doctor = await models.User.findOne({
+            where: { id: req.params.id, isDoctor: true },
+            include: [{ model: models.Doctor, as: 'doctor' }],
+            attributes: { exclude: ['password'] }
+        });
+
+        if (!doctor) {
+            return res.status(404).json({ message: 'الطبيب غير موجود' });
+        }
+
+        return res.status(200).json(doctor);
+    } catch (e) {
+        return res.status(500).json(e);
+    }
+};

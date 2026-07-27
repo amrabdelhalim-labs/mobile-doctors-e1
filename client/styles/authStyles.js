@@ -40,6 +40,27 @@ const styles = StyleSheet.create({
   },
   map : {
     flex: 1,
+  },
+  offlineMap: {
+    alignItems: 'center',
+    backgroundColor: '#EAF2F8',
+    borderColor: '#90CAF9',
+    borderRadius: 8,
+    borderWidth: 1,
+    justifyContent: 'center',
+    padding: 20,
+  },
+  offlineMapTitle: {
+    color: '#0D47A1',
+    fontSize: 16,
+    fontWeight: '700',
+    marginBottom: 8,
+    textAlign: 'center',
+  },
+  offlineMapText: {
+    color: '#37474F',
+    lineHeight: 22,
+    textAlign: 'center',
   }
 });
 

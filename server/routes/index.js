@@ -7,7 +7,7 @@ const doctorController = require('../controllers/doctor.controller');
 const router = express.Router();
 
 
-router.get('/', (req, res) => {
+router.get('/api/health', (req, res) => {
   res.json({ message: 'Welcome to My Doctor API' });
 });
 
@@ -21,6 +21,7 @@ router.delete('/account/profile', isLoggedIn, userController.deleteAccount);
 
 // Doctor routes
 router.get('/doctors', doctorController.index);
+router.get('/doctors/:id', doctorController.show);
 
 
 module.exports = router;

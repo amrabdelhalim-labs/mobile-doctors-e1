@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Platform, Text } from 'react-native';
 import styles from '../styles/authStyles';
+import { offlineMapMode } from '../config/environment';
 
 // Dynamically load map implementation to avoid importing native-only internals on web
 export default function MapViewContainer(props) {
@@ -8,6 +9,10 @@ export default function MapViewContainer(props) {
     const [MarkerComp, setMarkerComp] = useState(null);
 
     useEffect(() => {
+        if (offlineMapMode) {
+            return undefined;
+        }
+
         let mounted = true;
         const load = async () => {
             try {
@@ -36,6 +41,20 @@ export default function MapViewContainer(props) {
         load();
         return () => { mounted = false };
     }, []);
+
+    if (offlineMapMode) {
+        return (
+            <View
+                accessibilityLabel="offline-map-placeholder"
+                style={[styles.mapContainer, styles.offlineMap]}
+            >
+                <Text style={styles.offlineMapTitle}>معاينة الموقع غير متاحة في وضع العرض دون اتصال</Text>
+                <Text style={styles.offlineMapText}>
+                    بيانات العنوان متاحة، بينما تم تعطيل خرائط Google لحماية العرض المحلي من أي اعتماد خارجي.
+                </Text>
+            </View>
+        );
+    }
 
     if (!MapLib) {
         return (
